@@ -15,7 +15,13 @@ class DatabaseSeeder extends Seeder
         // Akun admin untuk praktikum (password di-hash otomatis oleh model User).
         User::updateOrCreate(
             ['email' => 'admin@merch.test'],
-            ['name' => 'Admin Merch', 'password' => 'password'],
+            ['name' => 'Admin Merch', 'password' => 'password', 'is_admin' => true],
+        );
+
+        // Akun staf untuk praktikum pembatasan middleware admin.
+        User::updateOrCreate(
+            ['email' => 'staf@merch.test'],
+            ['name' => 'Staf Merch', 'password' => 'password', 'is_admin' => false],
         );
 
         $this->call(ProductSeeder::class);
